@@ -62,14 +62,14 @@ jobs:
         run: |
           PAGES=$(pdfinfo main.pdf | awk '/^Pages:/ {print $2}')
           echo "PDF page count: $PAGES"
+          pdftotext main.pdf extracted.txt
+          WORD_COUNT=$(wc -w < extracted.txt)
+          echo "Extracted ATS word count: $WORD_COUNT"
+
           if [ "$PAGES" != "1" ]; then
             echo "::error::Expected 1-page PDF, got $PAGES pages"
             exit 1
           fi
-
-          pdftotext main.pdf extracted.txt
-          WORD_COUNT=$(wc -w < extracted.txt)
-          echo "Extracted ATS word count: $WORD_COUNT"
           if [ "$WORD_COUNT" -lt 250 ]; then
             echo "::error::Extracted ATS word count too low ($WORD_COUNT < 250)"
             exit 1

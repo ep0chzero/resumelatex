@@ -1,7 +1,7 @@
 \documentclass[letterpaper,10pt]{article}
 
 % ==== PACKAGES ====
-\usepackage[left=0.5in,right=0.5in,top=0.35in,bottom=0.35in]{geometry}
+\usepackage[left=0.45in,right=0.45in,top=0.35in,bottom=0.35in]{geometry}
 \usepackage{titlesec}
 \usepackage[usenames,dvipsnames]{color}
 \usepackage{enumitem}
@@ -27,7 +27,7 @@
 \titleformat{\section}{
   \scshape\raggedright\large\bfseries
 }{}{0em}{}[\color{black}\titlerule]
-\titlespacing*{\section}{0pt}{5pt}{3pt}
+\titlespacing*{\section}{0pt}{4pt}{2.5pt}
 
 % ==== CUSTOM COMMANDS (100% flush edges & natural vertical spacing) ====
 \newcommand{\resumeItem}[1]{
@@ -52,9 +52,9 @@
 \renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
 \renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
 
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0in, label={}, itemsep=2pt, topsep=0pt, parsep=0pt, partopsep=0pt]}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0in, label={}, itemsep=1.5pt, topsep=0pt, parsep=0pt, partopsep=0pt]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.15in, itemsep=1.5pt, topsep=2pt, parsep=0pt, partopsep=0pt]}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.15in, itemsep=1pt, topsep=1.5pt, parsep=0pt, partopsep=0pt]}
 \newcommand{\resumeItemListEnd}{\end{itemize}}
 
 % ==== DOCUMENT ====
@@ -80,19 +80,19 @@
     {Tech Mahindra}{Jun 2026 - Present}
     {Systems Engineer (Techforce Analyst), Salesforce Techforce}{Hyderabad, India}
     \resumeItemListStart
-      \resumeItem{Sustained 99\%+ SLA compliance across global Salesforce and M\&A/Informatica teams by resolving OS, VPN, networking, and cloud tooling issues across Linux (Ubuntu), macOS, and Windows endpoints.}
-      \resumeItem{Streamlined cross-org M\&A onboarding and IAM governance across Okta SSO, Active Directory, ServiceNow, GitHub Enterprise, Jamf, and Intune by managing provisioning, MFA, and group permissions.}
-      \resumeItem{Cut repeat escalations and incident MTTR by authoring verified Knowledge Base (KB) articles and step-by-step troubleshooting runbooks under Knowledge-Centered Service (KCS) practices.}
-      \resumeItem{Automated shift log parsing and ticket triage by writing Python and LLM scripts while partnering with Infrastructure Operations, IT NOC, and Security teams on complex escalations.}
+      \resumeItem{Sustained 99\%+ SLA across Salesforce and M\&A/Informatica teams, resolving OS, VPN, and network issues on Linux (Ubuntu), macOS, and Windows.}
+      \resumeItem{Managed cross-org M\&A onboarding and IAM governance across Okta SSO, Active Directory, ServiceNow, GitHub Enterprise, Jamf, and Intune.}
+      \resumeItem{Cut repeat escalations and MTTR by authoring verified Knowledge Base (KB) runbooks under Knowledge-Centered Service (KCS) practices.}
+      \resumeItem{Automated shift log parsing and ticket triage via Python and LLM scripts while partnering with Infra Ops, IT NOC, and Security on escalations.}
     \resumeItemListEnd
 
   \resumeSubheading
     {Genpact}{Oct 2025 - May 2026}
     {Technical Support Engineer, Meta IT Support}{Hyderabad, India}
     \resumeItemListStart
-      \resumeItem{Met strict SLA targets across Meta enterprise environments by resolving hardware, OS, VPN, network, and M365/Google Workspace incidents across Windows, macOS, and mobile endpoints.}
-      \resumeItem{Maintained endpoint security compliance and access turnaround across high-volume queues by administering Active Directory and LDAP provisioning and authentication troubleshooting.}
-      \resumeItem{Standardized multi-shift incident resolution by diagnosing recurring OS and internal SaaS defects, escalating root causes to Engineering via Jira, and documenting troubleshooting SOPs.}
+      \resumeItem{Met strict SLA targets across Meta Windows, macOS, and mobile fleets for OS, VPN, network, and M365/Google Workspace incidents.}
+      \resumeItem{Administered Active Directory and LDAP account provisioning, authentication fixes, and endpoint security compliance across high-volume queues.}
+      \resumeItem{Standardized shift resolutions by triaging recurring OS and internal SaaS defects, escalating to Engineering via Jira, and writing SOPs.}
     \resumeItemListEnd
 
 \resumeSubHeadingListEnd
@@ -104,49 +104,49 @@
   \resumeProjectHeading
     {\href{https://github.com/ep0chzero/figma-metadata-viewer/tree/ai-code-gen}{\textbf{Figma-to-React AI Code Generator}} $|$ \emph{React, TypeScript, Vite, Gemini API}}{Dec 2024 - Aug 2025}
     \resumeItemListStart
-      \resumeItem{Cut React UI scaffolding effort by building a TypeScript and Vite tool that parses Figma REST API node trees, strips noisy layout metadata, and prompts Gemini API to generate typed components with live preview and ZIP export.}
+      \resumeItem{Built a TypeScript/Vite tool that strips noisy Figma REST node metadata and calls Gemini API to generate typed React components with live preview.}
     \resumeItemListEnd
 
   \resumeProjectHeading
     {\href{https://github.com/ep0chzero/Disease-Prediction-and-Drug-Recommendation-Prototype}{\textbf{Smart Disease Prediction \& Drug Recommendation}} $|$ \emph{Python, BERT, RoBERTa, TensorFlow, FastAPI, React}}{Jan 2024 - May 2025}
     \resumeItemListStart
-      \resumeItem{Built an end-to-end clinical ML pipeline (MediSense) pairing fine-tuned BERT and RoBERTa symptom classifiers with TensorFlow review-based drug ranking, served via async FastAPI endpoints to a React UI.}
+      \resumeItem{Built MediSense, pairing fine-tuned BERT/RoBERTa symptom classifiers with TensorFlow drug ranking behind async FastAPI endpoints and a React UI.}
     \resumeItemListEnd
 
   \resumeProjectHeading
     {\href{https://github.com/ep0chzero/realtime-emogenage}{\textbf{Real-Time Emotion, Age \& Gender Detection}} $|$ \emph{Python, OpenCV, TensorFlow/Keras, CNNs, Flask}}{Nov 2024 - Mar 2026}
     \resumeItemListStart
-      \resumeItem{Built a per-frame facial emotion, age, and gender inference pipeline with OpenCV Haar Cascades and TensorFlow/Keras CNNs, streaming annotated MJPEG video over Flask with Git LFS weight validation and pytest CI.}
+      \resumeItem{Built a per-frame facial emotion/age/gender CNN pipeline with OpenCV Haar Cascades, streaming MJPEG over Flask with Git LFS checks and pytest CI.}
     \resumeItemListEnd
 
   \resumeProjectHeading
     {\href{https://github.com/ep0chzero/google_meet_automation}{\textbf{MeetBot: Google Meet Automation CLI}} $|$ \emph{Python, Playwright, Docker, Pytest, GitHub Actions}}{2024 - 2026}
     \resumeItemListStart
-      \resumeItem{Engineered a packaged Python CLI (\texttt{meetbot}) for scheduled Google Meet joins using Playwright and a persistent Chromium profile, enforcing muted entry, Markdown caption export, Docker builds, and ruff/pytest CI.}
+      \resumeItem{Built a Python CLI (\texttt{meetbot}) for scheduled Meet joins with Playwright, persistent Chrome profile, Markdown caption export, Docker, and CI.}
     \resumeItemListEnd
 
   \resumeProjectHeading
     {\href{https://ep0chzero.github.io/\#work}{\textbf{Job Lifecycle Management Platform}} $|$ \emph{Next.js, TypeScript, Fastify, Prisma, PostgreSQL, Docker}}{2026}
     \resumeItemListStart
-      \resumeItem{Architected a multi-tenant career tracking platform with Next.js, Fastify REST APIs, indexed PostgreSQL/Prisma schemas, tenant-scoped JWT/OAuth 2.0 RBAC, multi-stage Docker builds, and GitHub Actions CI.}
+      \resumeItem{Architected a multi-tenant monorepo with Next.js, Fastify REST APIs, PostgreSQL/Prisma, JWT/OAuth 2.0 RBAC, Docker builds, and CI checks.}
     \resumeItemListEnd
 
   \resumeProjectHeading
     {\textbf{Open Source \& Linux Tooling} $|$ \emph{Arch Linux, C, Bash, LaTeX, GitHub Actions}}{Ongoing}
     \resumeItemListStart
-      \resumeItem{Maintained \href{https://github.com/ep0chzero/dotfiles}{dotfiles \& suckless} (sway, dwm, st, dmenu, dwmblocks), merged a rootless Theos CI PR in \href{https://github.com/Apollo-Reborn/Apollo-Reborn}{Apollo-Reborn}, and automated this resume pipeline via \href{https://github.com/ep0chzero/resumelatex}{resumelatex} CI.}
+      \resumeItem{Maintained \href{https://github.com/ep0chzero/dotfiles}{dotfiles \& suckless} (sway, dwm, st, dmenu, dwmblocks), merged a rootless Theos CI PR in \href{https://github.com/Apollo-Reborn/Apollo-Reborn}{Apollo-Reborn}, and built \href{https://github.com/ep0chzero/resumelatex}{resumelatex} CI.}
     \resumeItemListEnd
 
 \resumeSubHeadingListEnd
 
 % ==== TECHNICAL SKILLS ====
 \section{Technical Skills}
-\begin{itemize}[leftmargin=0in, label={}, itemsep=2pt, topsep=0pt, parsep=0pt, partopsep=0pt]
-  \item\small{\textbf{Languages \& Scripting:} Python, TypeScript, JavaScript (ES6+), SQL, Bash/Shell, PowerShell, C}
-  \item\small{\textbf{Full-Stack \& Backend:} React, Next.js, Vite, FastAPI, Fastify, Flask, Node.js, REST APIs, HTML5, CSS3}
-  \item\small{\textbf{AI/ML \& Data Systems:} PyTorch, TensorFlow/Keras, BERT, RoBERTa, OpenCV, CNNs, Gemini API, Scikit-learn}
-  \item\small{\textbf{Linux, Cloud \& DevOps:} Linux (Arch, Ubuntu, systemd), Docker, GitHub Actions CI/CD, Playwright, AWS, GCP, Nginx}
-  \item\small{\textbf{Identity, ITSM \& Data:} Okta SSO, AD/LDAP, ServiceNow, GitHub Enterprise, Jamf, Intune, PostgreSQL, Prisma, RBAC}
+\begin{itemize}[leftmargin=0in, label={}, itemsep=1.5pt, topsep=0pt, parsep=0pt, partopsep=0pt]
+  \item\small{\textbf{Languages:} Python, TypeScript, JavaScript (ES6+), SQL, Bash, PowerShell, C}
+  \item\small{\textbf{Web \& APIs:} React, Next.js, Vite, FastAPI, Fastify, Flask, Node.js, REST APIs}
+  \item\small{\textbf{AI/ML:} PyTorch, TensorFlow/Keras, BERT, RoBERTa, OpenCV, CNNs, Gemini API, Scikit-learn}
+  \item\small{\textbf{Linux \& DevOps:} Linux (Arch, Ubuntu, systemd), Docker, GitHub Actions, Playwright, AWS, GCP, Nginx}
+  \item\small{\textbf{Identity \& Data:} Okta SSO, AD/LDAP, ServiceNow, GitHub Enterprise, Jamf, Intune, PostgreSQL, Prisma}
 \end{itemize}
 
 % ==== EDUCATION ====
