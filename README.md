@@ -18,7 +18,7 @@ Pushes and pull requests to `main` modifying `main.tex` or `.github/workflows/bu
 
 ## Building & Validating Locally
 
-Requires a TeX Live distribution with `FiraSans`, `titlesec`, `enumitem`, `hyperref`, `latexmk`, and `poppler-utils`:
+Requires a TeX Live distribution with `sourcesanspro`, `sourcecodepro`, `microtype`, `titlesec`, `enumitem`, `hyperref`, `latexmk`, and `poppler-utils`:
 
 ```bash
 latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
