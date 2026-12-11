@@ -1,7 +1,7 @@
 \documentclass[letterpaper,10pt]{article}
 
 % ==== PACKAGES ====
-\usepackage[left=0.5in,right=0.5in,top=0.4in,bottom=0.4in]{geometry}
+\usepackage[left=0.5in,right=0.5in,top=0.35in,bottom=0.35in]{geometry}
 \usepackage{titlesec}
 \usepackage[usenames,dvipsnames]{color}
 \usepackage{enumitem}
@@ -27,7 +27,7 @@
 \titleformat{\section}{
   \scshape\raggedright\large\bfseries
 }{}{0em}{}[\color{black}\titlerule]
-\titlespacing*{\section}{0pt}{6pt}{4pt}
+\titlespacing*{\section}{0pt}{5pt}{3pt}
 
 % ==== CUSTOM COMMANDS (100% flush edges & natural vertical spacing) ====
 \newcommand{\resumeItem}[1]{
@@ -52,7 +52,7 @@
 \renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
 \renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
 
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0in, label={}, itemsep=3pt, topsep=0pt, parsep=0pt, partopsep=0pt]}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0in, label={}, itemsep=2pt, topsep=0pt, parsep=0pt, partopsep=0pt]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
 \newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.15in, itemsep=1.5pt, topsep=2pt, parsep=0pt, partopsep=0pt]}
 \newcommand{\resumeItemListEnd}{\end{itemize}}
@@ -64,11 +64,11 @@
 \begin{center}
     {\Huge \textbf{Puneeth Raj}} \\[3pt]
     \small
-    Hyderabad, Telangana $|$
-    \href{tel:+918688290711}{+91 86882 90711} $|$
-    \href{mailto:puneethx1@gmail.com}{puneethx1@gmail.com} $|$
-    \href{https://ep0chzero.github.io}{ep0chzero.github.io} $|$
-    \href{https://linkedin.com/in/puneethx}{linkedin.com/in/puneethx} $|$
+    Hyderabad, India \,|\,
+    \href{tel:+918688290711}{+91 86882 90711} \,|\,
+    \href{mailto:puneethx1@gmail.com}{puneethx1@gmail.com} \,|\,
+    \href{https://ep0chzero.github.io}{ep0chzero.github.io} \,|\,
+    \href{https://linkedin.com/in/puneethx}{linkedin.com/in/puneethx} \,|\,
     \href{https://github.com/ep0chzero}{github.com/ep0chzero}
 \end{center}
 
@@ -78,21 +78,21 @@
 
   \resumeSubheading
     {Tech Mahindra}{Jun 2026 - Present}
-    {Systems Engineer, Salesforce Techforce Analyst}{Hyderabad, Telangana}
+    {Systems Engineer (Techforce Analyst), Salesforce Techforce}{Hyderabad, India}
     \resumeItemListStart
-      \resumeItem{Delivered global enterprise IT and systems support for Salesforce and acquired-company teams (including Informatica) across Linux (Ubuntu), macOS, and Windows endpoints, diagnosing OS, VPN, networking, and cloud tool issues at 99\%+ SLA compliance.}
-      \resumeItem{Managed identity, access, and M\&A tooling integration across Okta SSO, Active Directory, ServiceNow, GitHub Enterprise, Jamf, and Microsoft Intune, handling provisioning, group permissions, MFA, and cross-org onboarding.}
-      \resumeItem{Authored and updated internal Knowledge Base (KB) articles with verified root-cause fixes and step-by-step runbooks under KCS practices, cutting repeat escalations and incident MTTR across the support team.}
-      \resumeItem{Partnered with Infrastructure Operations, IT NOC, and Security teams on complex escalations while building Python and LLM scripts to triage tickets, parse logs, and automate repetitive shift workflows.}
+      \resumeItem{Sustained 99\%+ SLA compliance across global Salesforce and M\&A/Informatica teams by resolving OS, VPN, networking, and cloud tooling issues across Linux (Ubuntu), macOS, and Windows endpoints.}
+      \resumeItem{Streamlined cross-org M\&A onboarding and IAM governance across Okta SSO, Active Directory, ServiceNow, GitHub Enterprise, Jamf, and Intune by managing provisioning, MFA, and group permissions.}
+      \resumeItem{Cut repeat escalations and incident MTTR by authoring verified Knowledge Base (KB) articles and step-by-step troubleshooting runbooks under Knowledge-Centered Service (KCS) practices.}
+      \resumeItem{Automated shift log parsing and ticket triage by writing Python and LLM scripts while partnering with Infrastructure Operations, IT NOC, and Security teams on complex escalations.}
     \resumeItemListEnd
 
   \resumeSubheading
     {Genpact}{Oct 2025 - May 2026}
-    {Technical Support Engineer, Meta IT Support}{Hyderabad, Telangana}
+    {Technical Support Engineer, Meta IT Support}{Hyderabad, India}
     \resumeItemListStart
-      \resumeItem{Provided Tier 1/2 technical support for Meta enterprise environments across Windows, macOS, and mobile endpoints, resolving hardware, OS, VPN, network connectivity, and collaboration platform (Google Workspace, Office 365) incidents within strict SLAs.}
-      \resumeItem{Administered Active Directory and LDAP access requests, account provisioning, authentication troubleshooting, and endpoint security compliance across high-volume support queues.}
-      \resumeItem{Diagnosed recurring system and internal SaaS application issues, coordinated cross-functional escalations with engineering via Jira, and documented troubleshooting SOPs to standardize resolutions across shifts.}
+      \resumeItem{Met strict SLA targets across Meta enterprise environments by resolving hardware, OS, VPN, network, and M365/Google Workspace incidents across Windows, macOS, and mobile endpoints.}
+      \resumeItem{Maintained endpoint security compliance and access turnaround across high-volume queues by administering Active Directory and LDAP provisioning and authentication troubleshooting.}
+      \resumeItem{Standardized multi-shift incident resolution by diagnosing recurring OS and internal SaaS defects, escalating root causes to Engineering via Jira, and documenting troubleshooting SOPs.}
     \resumeItemListEnd
 
 \resumeSubHeadingListEnd
@@ -102,28 +102,39 @@
 \resumeSubHeadingListStart
 
   \resumeProjectHeading
-    {\href{https://ep0chzero.github.io/\#work}{\textbf{Job Lifecycle Management Platform}} $|$ \emph{Next.js, TypeScript, Fastify, Prisma, PostgreSQL, Docker}}{2026}
+    {\href{https://github.com/ep0chzero/figma-metadata-viewer/tree/ai-code-gen}{\textbf{Figma-to-React AI Code Generator}} $|$ \emph{React, TypeScript, Vite, Gemini API}}{Dec 2024 - Aug 2025}
     \resumeItemListStart
-      \resumeItem{Architected a containerized full-stack platform using React, Next.js, and Fastify REST APIs, reducing database response latency by designing indexed PostgreSQL schemas with Prisma ORM.}
-      \resumeItem{Enforced multi-tenant security and zero-downtime delivery by implementing JWT and OAuth 2.0 authentication, granular RBAC policies, Docker multi-stage containerization, and GitHub Actions CI/CD workflows.}
+      \resumeItem{Cut React UI scaffolding effort by building a TypeScript and Vite tool that parses Figma REST API node trees, strips noisy layout metadata, and prompts Gemini API to generate typed components with live preview and ZIP export.}
     \resumeItemListEnd
 
   \resumeProjectHeading
-    {\href{https://github.com/ep0chzero/figma-metadata-viewer/tree/ai-code-gen}{\textbf{Figma-to-React AI Code Generator}} $|$ \emph{React, TypeScript, Node.js, Gemini API}}{Dec 2024 - Aug 2025}
+    {\href{https://github.com/ep0chzero/Disease-Prediction-and-Drug-Recommendation-Prototype}{\textbf{Smart Disease Prediction \& Drug Recommendation}} $|$ \emph{Python, BERT, RoBERTa, TensorFlow, FastAPI, React}}{Jan 2024 - May 2025}
     \resumeItemListStart
-      \resumeItem{Accelerated frontend scaffolding velocity by developing a developer tool in Node.js and TypeScript that parses Figma REST API node trees and prompts Google Gemini AI to synthesize modular, typed React components with live preview.}
-    \resumeItemListEnd
-
-  \resumeProjectHeading
-    {\href{https://github.com/ep0chzero/Disease-Prediction-and-Drug-Recommendation-Prototype}{\textbf{Smart Disease Prediction \& Drug Recommendation System}} $|$ \emph{Python, BERT, TensorFlow, FastAPI, React}}{Jan 2024 - May 2025}
-    \resumeItemListStart
-      \resumeItem{Delivered real-time clinical symptom classification and drug recommendation by fine-tuning BERT transformer models and sentiment classifiers in TensorFlow, serving low-latency inferences via asynchronous FastAPI microservices to a React web UI.}
+      \resumeItem{Built an end-to-end clinical ML pipeline (MediSense) pairing fine-tuned BERT and RoBERTa symptom classifiers with TensorFlow review-based drug ranking, served via async FastAPI endpoints to a React UI.}
     \resumeItemListEnd
 
   \resumeProjectHeading
     {\href{https://github.com/ep0chzero/realtime-emogenage}{\textbf{Real-Time Emotion, Age \& Gender Detection}} $|$ \emph{Python, OpenCV, TensorFlow/Keras, CNNs, Flask}}{Nov 2024 - Mar 2026}
     \resumeItemListStart
-      \resumeItem{Built a real-time per-frame facial emotion, gender, and age inference pipeline using OpenCV Haar Cascades and TensorFlow/Keras CNN models, streaming annotated live MJPEG video feeds through a Flask web interface with Git LFS model validation and unit tests.}
+      \resumeItem{Built a per-frame facial emotion, age, and gender inference pipeline with OpenCV Haar Cascades and TensorFlow/Keras CNNs, streaming annotated MJPEG video over Flask with Git LFS weight validation and pytest CI.}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\href{https://github.com/ep0chzero/google_meet_automation}{\textbf{MeetBot: Google Meet Automation CLI}} $|$ \emph{Python, Playwright, Docker, Pytest, GitHub Actions}}{2024 - 2026}
+    \resumeItemListStart
+      \resumeItem{Engineered a packaged Python CLI (\texttt{meetbot}) for scheduled Google Meet joins using Playwright and a persistent Chromium profile, enforcing muted entry, Markdown caption export, Docker builds, and ruff/pytest CI.}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\href{https://ep0chzero.github.io/\#work}{\textbf{Job Lifecycle Management Platform}} $|$ \emph{Next.js, TypeScript, Fastify, Prisma, PostgreSQL, Docker}}{2026}
+    \resumeItemListStart
+      \resumeItem{Architected a multi-tenant career tracking platform with Next.js, Fastify REST APIs, indexed PostgreSQL/Prisma schemas, tenant-scoped JWT/OAuth 2.0 RBAC, multi-stage Docker builds, and GitHub Actions CI.}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{Open Source \& Linux Tooling} $|$ \emph{Arch Linux, C, Bash, LaTeX, GitHub Actions}}{Ongoing}
+    \resumeItemListStart
+      \resumeItem{Maintained \href{https://github.com/ep0chzero/dotfiles}{dotfiles \& suckless} (sway, dwm, st, dmenu, dwmblocks), merged a rootless Theos CI PR in \href{https://github.com/Apollo-Reborn/Apollo-Reborn}{Apollo-Reborn}, and automated this resume pipeline via \href{https://github.com/ep0chzero/resumelatex}{resumelatex} CI.}
     \resumeItemListEnd
 
 \resumeSubHeadingListEnd
@@ -132,10 +143,10 @@
 \section{Technical Skills}
 \begin{itemize}[leftmargin=0in, label={}, itemsep=2pt, topsep=0pt, parsep=0pt, partopsep=0pt]
   \item\small{\textbf{Languages \& Scripting:} Python, TypeScript, JavaScript (ES6+), SQL, Bash/Shell, PowerShell, C}
-  \item\small{\textbf{Full-Stack \& Backend:} React, Next.js, Node.js, FastAPI, Fastify, Flask, RESTful APIs, Microservices, HTML5, CSS3}
-  \item\small{\textbf{AI/ML \& Data Systems:} PyTorch, TensorFlow, Hugging Face (BERT), OpenCV, CNNs, LLM Orchestration (Gemini, Claude), Pandas, Scikit-learn}
-  \item\small{\textbf{Cloud \& DevOps:} Docker, Kubernetes, Linux (systemd), CI/CD (GitHub Actions), Terraform, AWS, GCP, Nginx, Telemetry Logs}
-  \item\small{\textbf{Data, Identity \& ITSM:} PostgreSQL, Prisma ORM, MongoDB, Redis, Okta SSO, Active Directory, ServiceNow, GitHub Enterprise, Jamf, Intune, RBAC}
+  \item\small{\textbf{Full-Stack \& Backend:} React, Next.js, Vite, FastAPI, Fastify, Flask, Node.js, REST APIs, HTML5, CSS3}
+  \item\small{\textbf{AI/ML \& Data Systems:} PyTorch, TensorFlow/Keras, BERT, RoBERTa, OpenCV, CNNs, Gemini API, Scikit-learn}
+  \item\small{\textbf{Linux, Cloud \& DevOps:} Linux (Arch, Ubuntu, systemd), Docker, GitHub Actions CI/CD, Playwright, AWS, GCP, Nginx}
+  \item\small{\textbf{Identity, ITSM \& Data:} Okta SSO, AD/LDAP, ServiceNow, GitHub Enterprise, Jamf, Intune, PostgreSQL, Prisma, RBAC}
 \end{itemize}
 
 % ==== EDUCATION ====
@@ -143,7 +154,7 @@
 \resumeSubHeadingListStart
   \resumeSubheading
     {Guru Nanak Institute of Technology}{2021 - 2025}
-    {Bachelor of Technology in Artificial Intelligence and Data Science}{Hyderabad, Telangana}
+    {Bachelor of Technology in Artificial Intelligence and Data Science}{Hyderabad, India}
 \resumeSubHeadingListEnd
 
 % ==== LEADERSHIP & ACTIVITIES ====
@@ -151,7 +162,7 @@
 \resumeSubHeadingListStart
   \resumeSubheading
     {Google Developer Student Clubs (GDSC)}{2021 - 2025}
-    {Cloud \& DevOps Community Member}{Hyderabad, Telangana}
+    {Cloud \& DevOps Community Member}{Hyderabad, India}
     \resumeItemListStart
       \resumeItem{Mentored 100+ student developers in cloud infrastructure and deployment workflows by facilitating hands-on Linux, Docker, and CI/CD labs and contributing to collaborative open-source campus projects.}
     \resumeItemListEnd

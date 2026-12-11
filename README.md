@@ -1,6 +1,6 @@
 # Resume (`resumelatex`)
 
-LaTeX source for Puneeth Raj's single-page technical resume, automatically compiled and published via GitHub Actions.
+LaTeX source for Puneeth Raj's single-page technical resume, automatically compiled, validated, and published via GitHub Actions.
 
 ## Live Resume
 
@@ -10,18 +10,20 @@ LaTeX source for Puneeth Raj's single-page technical resume, automatically compi
 
 ## Automated Pipeline
 
-Pushes to `main` modifying `main.tex` or `.github/workflows/build-resume.yml` trigger [Build and Publish Resume](.github/workflows/build-resume.yml):
+Pushes and pull requests to `main` modifying `main.tex` or `.github/workflows/build-resume.yml` trigger [Build and Publish Resume](.github/workflows/build-resume.yml):
 
-1. Compiles `main.tex` with `pdflatex` (`xu-cheng/latex-action@v3`).
-2. Renames the output to `Puneeth_Raj_Resume.pdf` and deploys it to GitHub Pages.
-3. Updates the rolling `latest` Git tag and GitHub Release asset.
+1. Compiles `main.tex` with `pdflatex` (`xu-cheng/latex-action@v3`) using `-halt-on-error`.
+2. Runs `chktex` diagnostics, verifies strict 1-page output with `pdfinfo`, and validates ATS text extractability (`pdftotext`) plus required section/contact checks.
+3. On `main` pushes / manual runs, renames the output to `Puneeth_Raj_Resume.pdf`, deploys to GitHub Pages, and updates the rolling `latest` Git tag and GitHub Release asset.
 
-## Building Locally
+## Building & Validating Locally
 
-Requires a TeX Live distribution with `FiraSans`, `titlesec`, `enumitem`, `hyperref`, and `latexmk`:
+Requires a TeX Live distribution with `FiraSans`, `titlesec`, `enumitem`, `hyperref`, `latexmk`, and `poppler-utils`:
 
 ```bash
 latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+pdfinfo main.pdf | grep Pages
+pdftotext main.pdf -
 ```
 
 Or with `pdflatex`:

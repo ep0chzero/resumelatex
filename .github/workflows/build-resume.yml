@@ -7,6 +7,12 @@ on:
     paths:
       - 'main.tex'
       - '.github/workflows/build-resume.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'main.tex'
+      - '.github/workflows/build-resume.yml'
   workflow_dispatch:
 
 permissions:
@@ -20,7 +26,7 @@ concurrency:
 
 jobs:
   build:
-    name: Compile LaTeX & Package
+    name: Compile LaTeX, Validate & Package
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -34,7 +40,93 @@ jobs:
           root_file: main.tex
           args: "-pdf -interaction=nonstopmode -halt-on-error"
 
+      - name: Install Validation Tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils chktex
+
+      - name: Check LaTeX Linter & Log Warnings
+        run: |
+          {
+            echo "### LaTeX Lint (chktex)"
+            echo '```text'
+            chktex -q main.tex || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          if grep -E "Missing character|Undefined control sequence|Emergency stop" main.log; then
+            echo "::error::Fatal LaTeX log warning/error detected in main.log"
+            exit 1
+          fi
+
+      - name: Validate PDF Page Count & ATS Text Extraction
+        run: |
+          PAGES=$(pdfinfo main.pdf | awk '/^Pages:/ {print $2}')
+          echo "PDF page count: $PAGES"
+          if [ "$PAGES" != "1" ]; then
+            echo "::error::Expected 1-page PDF, got $PAGES pages"
+            exit 1
+          fi
+
+          pdftotext main.pdf extracted.txt
+          WORD_COUNT=$(wc -w < extracted.txt)
+          echo "Extracted ATS word count: $WORD_COUNT"
+          if [ "$WORD_COUNT" -lt 250 ]; then
+            echo "::error::Extracted ATS word count too low ($WORD_COUNT < 250)"
+            exit 1
+          fi
+
+          python3 - << 'EOF'
+          from pathlib import Path
+          import sys
+
+          text = Path("extracted.txt").read_text(encoding="utf-8")
+          tex = Path("main.tex").read_text(encoding="utf-8")
+
+          required = [
+              "Puneeth Raj",
+              "puneethx1@gmail.com",
+              "ep0chzero.github.io",
+              "Experience",
+              "Tech Mahindra",
+              "Genpact",
+              "Projects",
+              "Technical Skills",
+              "Education",
+          ]
+          missing = [item for item in required if item not in text]
+          if missing:
+              print(f"::error::Missing required ATS strings in extracted PDF text: {missing}", file=sys.stderr)
+              sys.exit(1)
+
+          for label, content in [("extracted.txt", text), ("main.tex", tex)]:
+              if "\u2014" in content or "\u2013" in content:
+                  print(f"::error::Disallowed em-dash or en-dash found in {label}", file=sys.stderr)
+                  sys.exit(1)
+          EOF
+
+          {
+            echo "### PDF Validation Summary"
+            echo "- **Pages:** $PAGES"
+            echo "- **ATS Word Count:** $WORD_COUNT"
+            echo ""
+            echo "<details><summary>Extracted ATS Text (pdftotext)</summary>"
+            echo ""
+            echo '```text'
+            cat extracted.txt
+            echo '```'
+            echo "</details>"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload ATS Text Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ats-extracted-text
+          path: extracted.txt
+          if-no-files-found: ignore
+
       - name: Prepare Distribution Artifacts
+        if: github.event_name != 'pull_request'
         run: |
           mv main.pdf Puneeth_Raj_Resume.pdf
           mkdir -p _site
@@ -58,14 +150,17 @@ jobs:
           EOF
 
       - name: Configure GitHub Pages
+        if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
 
       - name: Upload Pages Artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
       - name: Force Update Rolling Git Tag
+        if: github.event_name != 'pull_request'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -73,6 +168,7 @@ jobs:
           git push origin latest --force
 
       - name: Publish Rolling GitHub Release
+        if: github.event_name != 'pull_request'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
@@ -92,6 +188,7 @@ jobs:
   deploy-pages:
     name: Deploy to GitHub Pages
     needs: build
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       pages: write
